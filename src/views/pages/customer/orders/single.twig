@@ -1,0 +1,71 @@
+{#
+| order.id / reference_id / created_at / sub_total / total / cod_cost / can_reorder / can_cancel / cancel_url / payment_url
+| order.status (name,icon,color) / shipping / shipments[] / tax / items[] / options[] / discounts[] / links[]
+#}
+{% extends "layouts.customer" %}
+{% block inner_title %}
+    <div class="lp-order__head">
+        <h1 class="lp-account__title">{{ page.title }}</h1>
+        <div class="lp-order__acts">
+            {% if order.can_reorder %}
+                <salla-button color="primary" size="small" onclick="salla.order.createCartFromOrder('{{ order.id }}')">{{ trans('pages.orders.reorder') }}</salla-button>
+            {% endif %}
+            {% if order.can_cancel %}
+                <salla-button color="danger" fill="outline" size="small" onclick="salla.order.cancel('{{ order.id }}')">{{ trans('pages.orders.cancel_order') }}</salla-button>
+            {% endif %}
+            {% for link in order.links %}
+                <a class="lp-btn lp-btn--outline lp-btn--sm" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block inner_content %}
+    {% hook 'customer:orders.single.start' %}
+    <section class="lp-box lp-order__summary">
+        <div><span>{{ trans('pages.orders.order_id') }}</span><b>#{{ order.reference_id }}</b></div>
+        <div><span>{{ trans('pages.orders.order_date') }}</span><b>{{ order.created_at|date }}</b></div>
+        <div>
+            <span>{{ trans('pages.orders.order_status') }}</span>
+            <b class="lp-order__status" style="--st: {{ order.status.color }}"><i class="{{ order.status.icon }}"></i> {{ order.status.name }}</b>
+        </div>
+        {% if order.shipping %}
+            <div><span>{{ trans('pages.orders.shipping_company') }}</span><b>{{ order.shipping.name }}</b></div>
+            {% if order.shipping.number %}<div><span>{{ trans('pages.orders.tracking_number') }}</span><b>{{ order.shipping.number }}</b></div>{% endif %}
+        {% endif %}
+    </section>
+
+    {% if order.is_pending_payment and order.payment_url %}
+        <a class="lp-btn lp-btn--gold lp-btn--block" href="{{ order.payment_url }}">{{ trans('pages.orders.complete_payment') }}</a>
+    {% endif %}
+
+    <section class="lp-box">
+        <h2 class="lp-box__title">{{ trans('pages.orders.products') }}</h2>
+        {% for item in order.items %}
+            <div class="lp-order-item">
+                <a class="lp-order-item__img" href="{{ item.product ? item.product.url : '#' }}"><img loading="lazy" src="{{ item.image }}" alt="{{ item.name }}"></a>
+                <div class="lp-order-item__info">
+                    <strong>{% if item.product %}<a href="{{ item.product.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</strong>
+                    <span>{{ trans('pages.orders.quantity') }}: {{ item.quantity }}</span>
+                    {% for option in item.options %}
+                        <small>{{ option.name }}: {% if option.is_image %}<img class="lp-order-item__opt" src="{{ option.value }}" alt="">{% elseif option.color %}<i class="lp-order-item__color" style="background:{{ option.color }}"></i>{% else %}{{ option.value }}{% endif %}</small>
+                    {% endfor %}
+                    {% if item.note %}<small>{{ item.note }}</small>{% endif %}
+                </div>
+                <b class="lp-order-item__total">{{ item.total|money }}</b>
+            </div>
+        {% endfor %}
+    </section>
+
+    <section class="lp-box lp-order__totals">
+        <div><span>{{ trans('pages.orders.sub_total') }}</span><b>{{ order.sub_total|money }}</b></div>
+        {% for discount in order.discounts %}
+            <div><span>{{ discount.name }}</span><b class="text-red-800">{{ discount.discount|money }}</b></div>
+        {% endfor %}
+        {% if order.shipping and order.shipping.cost %}<div><span>{{ trans('pages.orders.shipping_cost') }}</span><b>{{ order.shipping.cost|money }}</b></div>{% endif %}
+        {% if order.cod_cost %}<div><span>{{ trans('pages.orders.cod_cost') }}</span><b>{{ order.cod_cost|money }}</b></div>{% endif %}
+        {% if order.tax %}<div><span>{{ trans('pages.orders.tax') }} ({{ order.tax.percent }}%)</span><b>{{ order.tax.amount|money }}</b></div>{% endif %}
+        <div class="lp-order__grand"><span>{{ trans('pages.orders.total') }}</span><b>{{ order.total|money }}</b></div>
+    </section>
+    {% hook 'customer:orders.single.end' %}
+{% endblock %}

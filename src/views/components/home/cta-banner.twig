@@ -1,0 +1,23 @@
+{#
+شريط دعوة للتواصل / الاشتراك (واتساب، قناة تليجرام، صفحة عروض...).
+| component.title / text / button_text / button_url / secondary_text / secondary_url / style (green | gold | light)
+#}
+{% set L = language.code %}
+{% set c_title = component.title is iterable ? (component.title[L]|default(component.title|first)) : component.title %}
+{% set c_text = component.text is iterable ? (component.text[L]|default(component.text|first)) : component.text %}
+{% set b1 = component.button_text is iterable ? (component.button_text[L]|default(component.button_text|first)) : component.button_text %}
+{% set b2 = component.secondary_text is iterable ? (component.secondary_text[L]|default(component.secondary_text|first)) : component.secondary_text %}
+<section component-id="{{ componentId }}" data-testid="store-home-cta" class="lp-block lp-block--cta">
+    <div class="container">
+        <div class="lp-cta lp-cta--{{ component.style|default('green') }}">
+            <div class="lp-cta__txt">
+                {% if c_title %}<h2>{{ c_title }}</h2>{% endif %}
+                {% if c_text %}<p>{{ c_text }}</p>{% endif %}
+            </div>
+            <div class="lp-cta__acts">
+                {% if b1 and component.button_url %}<a class="lp-btn lp-btn--gold" href="{{ component.button_url }}">{{ b1 }}</a>{% endif %}
+                {% if b2 and component.secondary_url %}<a class="lp-btn lp-btn--ghost-light" href="{{ component.secondary_url }}">{{ b2 }}</a>{% endif %}
+            </div>
+        </div>
+    </div>
+</section>

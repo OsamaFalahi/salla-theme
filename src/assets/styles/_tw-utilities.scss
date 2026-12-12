@@ -1,0 +1,4 @@
+@tailwind utilities;
+
+/* ضمان أن .hidden تتغلب على أي display نعرّفه في الأنماط أعلاه */
+.hidden { display: none !important; }

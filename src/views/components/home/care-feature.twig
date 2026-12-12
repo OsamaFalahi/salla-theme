@@ -1,0 +1,34 @@
+{#
+بطاقة بصورة ونص وشارات (chips) — مثل "ركن العناية".
+| component.image / kicker / title / text / chips[].label / chips[].url / cta_text / cta_url / reverse
+#}
+{% set L = language.code %}
+{% set kicker = component.kicker is iterable ? (component.kicker[L]|default(component.kicker|first)) : component.kicker %}
+{% set title = component.title is iterable ? (component.title[L]|default(component.title|first)) : component.title %}
+{% set body = component.text is iterable ? (component.text[L]|default(component.text|first)) : component.text %}
+{% set cta = component.cta_text is iterable ? (component.cta_text[L]|default(component.cta_text|first)) : component.cta_text %}
+<section component-id="{{ componentId }}" data-testid="store-home-feature" class="lp-block lp-block--feature">
+    <div class="container">
+        <div class="lp-feature {{ component.reverse ? 'lp-feature--reverse' : '' }}">
+            <div class="lp-feature__img">
+                {% if component.image %}<img loading="lazy" src="{{ component.image }}" alt="{{ title }}">{% endif %}
+            </div>
+            <div class="lp-feature__txt">
+                {% if kicker %}<span class="lp-pill lp-pill--soft">{{ kicker }}</span>{% endif %}
+                {% if title %}<h2>{{ title }}</h2>{% endif %}
+                {% if body %}<p>{{ body }}</p>{% endif %}
+                {% if component.chips|length %}
+                    <div class="lp-chips">
+                        {% for chip in component.chips %}
+                            {% set cl = chip.label is iterable ? (chip.label[L]|default(chip.label|first)) : chip.label %}
+                            <a class="lp-chip" href="{{ chip.url|default('#') }}">{{ cl }}</a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {% if cta and component.cta_url %}
+                    <a class="lp-btn lp-btn--green" href="{{ component.cta_url }}">{{ cta }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>

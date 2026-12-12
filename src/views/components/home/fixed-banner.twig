@@ -1,0 +1,17 @@
+{#
+عنصر قديم مدعوم من سلة (feature: component-fixed-banner)
+| url / image.url / image.alt / image.small_url / position
+#}
+<section component-id="{{ componentId }}" data-testid="store-home-fixed-banner" class="lp-block lp-block--fixed-banner">
+    <div class="container">
+        {% set alt_text = image.alt|trim ? image.alt : 'banner' %}
+        <a href="{{ url }}" class="lp-fixed-banner" aria-label="{{ alt_text }}">
+            <picture>
+                {% if image.small_url %}
+                    <source media="(max-width: 767px)" srcset="{{ image.small_url }}">
+                {% endif %}
+                <img width="1200" height="300" src="{{ image.url }}" loading="lazy" alt="{{ alt_text }}">
+            </picture>
+        </a>
+    </div>
+</section>

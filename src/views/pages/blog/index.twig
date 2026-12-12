@@ -1,0 +1,91 @@
+{#
+| page.title / slides[] / articles[] (+ next_page) / categories[] (name,url,is_current)
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    <div class="container lp-blog">
+        <nav class="breadcrumbs lp-breadcrumbs" aria-label="breadcrumb"><salla-breadcrumb></salla-breadcrumb></nav>
+
+        {# تصنيفات المدونة للجوال #}
+        <div class="lp-blog__cats-m lg:hidden">
+            <select class="form-input" onchange="if(this.value) window.location.href=this.value" aria-label="{{ trans('pages.blog_categories.categories') }}">
+                {% for category in categories %}
+                    <option value="{{ category.url }}" {{ category.is_current ? 'selected' : '' }}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="lp-blog__grid">
+            <nav data-testid="store-blog-categories" aria-label="Sidebar" class="lp-blog__side hidden lg:block">
+                <h2>{{ trans('pages.blog_categories.categories') }}</h2>
+                <ul>
+                    {% for category in categories %}
+                        <li class="{{ category.is_current ? 'is-active' : '' }}"><a href="{{ category.url }}">{{ category.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+
+            <div class="main-content">
+                {% if slides|length %}
+                    <salla-slider id="blog-home-slider" type="blog" auto-play auto-height show-controls="false" pagination class="blog-slider lp-blog__slider">
+                        <div slot="items">
+                            {% for article in slides %}
+                                <div class="swiper-slide has-overlay blog-slider__slide lp-blog__slide {{ article.has_image ? '' : 'no-thumb' }}">
+                                    <img class="{{ article.image.url|is_placeholder ? 'is-placeholder' : 'object-cover h-full w-full' }}" src="{{ article.image.url }}" alt="{{ article.image.alt }}">
+                                    <div class="lp-blog__slide-txt">
+                                        <div class="lp-blog__meta">
+                                            <span><i class="sicon-calendar-date"></i> {{ article.created_at|date }}</span>
+                                            <a href="{{ article.author.url }}"><i class="sicon-user"></i> {{ article.author.name }}</a>
+                                        </div>
+                                        <h3><a href="{{ article.url }}">{{ article.title }}</a></h3>
+                                        <p class="line-clamp-2">{{ article.summary }}</p>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </salla-slider>
+                {% else %}
+                    <h1 class="lp-blog__title">{{ page.title }}</h1>
+                {% endif %}
+
+                {% if articles|length %}
+                    {% hook 'blog:index.items.start' %}
+                    <salla-infinite-scroll class="lp-blog__cards" next-page="{{ articles.next_page }}" autoload>
+                        {% for article in articles %}
+                            <article data-testid="store-blog-article-card" class="lp-post">
+                                <a href="{{ article.url }}" class="lp-post__img">
+                                    <img class="{{ article.image.url|is_placeholder ? 'is-placeholder' : '' }}" loading="lazy" src="{{ article.image.url }}" alt="{{ article.image.alt }}">
+                                </a>
+                                <div class="lp-post__bd">
+                                    <div class="lp-blog__meta">
+                                        <span><i class="sicon-calendar-date"></i> {{ article.created_at|date }}</span>
+                                        <a href="{{ article.author.url }}"><i class="sicon-user"></i> {{ article.author.name }}</a>
+                                    </div>
+                                    <h3><a href="{{ article.url }}">{{ article.title }}</a></h3>
+                                    <p>{{ article.summary }}</p>
+                                    {% if store.settings.blog.allow_likes_and_comments %}
+                                        <div class="lp-post__stats">
+                                            {% if article.likes_count %}<span><i class="sicon-thumbs-up"></i> {{ article.likes_count }}</span>{% endif %}
+                                            {% if article.comments_count %}<span><i class="sicon-chat"></i> {{ article.comments_count }}</span>{% endif %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% if article.tags|length %}
+                                    <div class="lp-post__tags">
+                                        {% for tag in article.tags %}<a href="{{ tag.url }}"><i class="sicon-tag"></i> {{ tag.name }}</a>{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </article>
+                        {% endfor %}
+                    </salla-infinite-scroll>
+                    {% hook 'blog:index.items.end' %}
+                {% elseif not slides|length %}
+                    <div class="no-content-placeholder">
+                        <i class="sicon-inbox icon"></i>
+                        <p>{{ trans('pages.blog_categories.no_articles') }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

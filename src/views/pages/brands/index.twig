@@ -1,0 +1,42 @@
+{#
+| page.title / brands — مجمّعة حسب الحرف: {b:[{name,url,logo},...]}
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    <div class="container lp-brands-page">
+        <nav class="breadcrumbs lp-breadcrumbs" aria-label="breadcrumb"><salla-breadcrumb></salla-breadcrumb></nav>
+        <h1 class="lp-page-title">{{ page.title }}</h1>
+
+        {% if brands|length %}
+            <div class="lp-brands-nav" id="brands-nav">
+                {% for char, brands_group in brands %}
+                    <a class="brands-nav__item" href="#brand-section-{{ loop.index }}" data-id="{{ loop.index }}">{{ char }}</a>
+                {% endfor %}
+            </div>
+
+            {% hook 'brands:index.items.start' %}
+            {% for char, brand_group in brands %}
+                <section id="brand-section-{{ loop.index }}" class="lp-brands-page__group">
+                    <div class="lp-brands-page__sep">
+                        <span class="brand-char">{{ char }}</span>
+                        <i></i>
+                    </div>
+                    <div class="lp-brands">
+                        {% for brand in brand_group %}
+                            <a data-testid="store-brand-item" href="{{ brand.url }}" class="lp-brand" aria-label="{{ brand.name }}">
+                                <img loading="lazy" width="400" height="300" src="{{ brand.logo }}" alt="{{ brand.name }}">
+                            </a>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endfor %}
+            {% hook 'brands:index.items.end' %}
+        {% else %}
+            <div class="no-content-placeholder">
+                <i class="sicon-award-ribbon icon"></i>
+                <h2>{{ trans('pages.brands.non_brands') }}</h2>
+                <small>{{ trans('pages.brands.try_again') }}</small>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

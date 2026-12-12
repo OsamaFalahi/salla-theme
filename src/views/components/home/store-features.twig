@@ -1,0 +1,19 @@
+{#
+عنصر قديم مدعوم من سلة (feature: component-store-features)
+| items[].icon / items[].title / items[].text / position
+#}
+<section component-id="{{ componentId }}" data-testid="store-home-features" class="lp-block lp-block--trust">
+    <div class="container">
+        <div class="lp-trust">
+            {% for item in items %}
+                <div class="lp-trust__item">
+                    <span class="lp-trust__icon"><i class="{{ item.icon }}"></i></span>
+                    <div>
+                        <strong>{{ item.title }}</strong>
+                        <span>{{ item.text }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

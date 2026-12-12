@@ -1,0 +1,27 @@
+{% extends "layouts.master" %}
+{% block content %}
+    <div class="container">
+        <nav class="breadcrumbs lp-breadcrumbs" aria-label="breadcrumb"><salla-breadcrumb></salla-breadcrumb></nav>
+        <div class="lp-page">
+            <div class="lp-page__card">
+                <div class="lp-plist__head">
+                    <h1>{{ page.title }}</h1>
+                    <div class="lp-sort">
+                        <label class="lp-hide-m" for="testimonials-filter">{{ trans('pages.categories.sorting') }}</label>
+                        <select id="testimonials-filter" class="form-input">
+                            <option value="latest">{{ trans('pages.testimonials.sort_by_date_desc') }}</option>
+                            <option value="oldest">{{ trans('pages.testimonials.sort_by_date_asc') }}</option>
+                            <option value="top_rating">{{ trans('pages.testimonials.sort_by_rating_desc') }}</option>
+                            <option value="bottom_rating">{{ trans('pages.testimonials.sort_by_rating_asc') }}</option>
+                        </select>
+                    </div>
+                </div>
+                <salla-comments data-testid="store-testimonials-comments" testimonials></salla-comments>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="{{ 'product.js' | asset }}"></script>
+{% endblock %}

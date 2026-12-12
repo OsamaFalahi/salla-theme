@@ -1,0 +1,19 @@
+/*
+ * ثيم قوة الأسد — نقطة دخول الأنماط
+ *
+ * الترتيب مهم:
+ *   1) Tailwind (base + components)   2) رموز التصميم   3) الأساس   4) عناصر واجهة عامة
+ *   5) تخصيص مكوّنات سلة            6) الهيدر/الفوتر    7) الرئيسية  8) المنتج  9) بقية الصفحات
+ *   10) Tailwind utilities (في النهاية ليتغلّب .hidden وغيره على قواعدنا)
+ */
+@use 'tw-base';
+@use 'tokens';
+@use 'base';
+@use 'ui';
+@use 'salla';
+@use 'header';
+@use 'footer';
+@use 'home';
+@use 'product';
+@use 'pages';
+@use 'tw-utilities';

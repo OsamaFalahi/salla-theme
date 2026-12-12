@@ -1,0 +1,43 @@
+/*
+ * رموز التصميم (Design Tokens)
+ * القيم هنا افتراضية فقط؛ تُستبدل من master.twig حسب إعدادات التاجر (الألوان، الخطوط، الاستدارة).
+ */
+:root {
+  --lp-green: #294F29;
+  --lp-green-d: #1A361C;
+  --lp-on-green: #ffffff;
+  --lp-gold: #E0A84B;
+  --lp-on-gold: #1A361C;
+  --lp-bg: #FBF7F0;
+  --lp-surface: #ffffff;
+  --lp-line: #ECE4D6;
+  --lp-line2: #E5DBC8;
+  --lp-ink: #1F2A1F;
+  --lp-muted: #5F5F53;
+  --lp-red: #A63D18;
+  --lp-soft: #EAF0E5;
+  --lp-cream: #F6F1E7;
+  --lp-star: #B57A14;
+
+  --lp-radius-sm: 12px;
+  --lp-radius: 20px;
+  --lp-radius-lg: 28px;
+  --lp-pill: 999px;
+
+  --lp-shadow: 0 10px 30px rgba(26, 54, 28, .08);
+  --lp-shadow-lg: 0 18px 50px rgba(26, 54, 28, .16);
+
+  --lp-font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --lp-font-head: 'Alexandria', system-ui, sans-serif;
+
+  --lp-ease: cubic-bezier(.2, .7, .2, 1);
+  --lp-gap: 56px;
+  --lp-scrim-dir: 270deg;
+  --lp-top-h: 0px;
+}
+
+[dir='ltr'] { --lp-scrim-dir: 90deg; }
+
+@media (max-width: 720px) {
+  :root { --lp-gap: 36px; }
+}

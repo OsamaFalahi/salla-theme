@@ -1,0 +1,45 @@
+{
+  "name": "theme-lion-power",
+  "version": "1.0.0",
+  "description": "ثيم قوة الأسد — ثيم احترافي لمنصة سلة (Twilight) للعطارة والأعشاب والعسل والعناية",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "production": "webpack --mode production",
+    "prod": "webpack --mode production",
+    "development": "webpack --mode development",
+    "dev": "webpack --mode development",
+    "watch": "webpack --mode development --watch"
+  },
+  "author": "Lion Power",
+  "dependencies": {
+    "@babel/runtime": "^7.26.0",
+    "fslightbox": "^3.7.5",
+    "sweetalert2": "^11.14.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/plugin-transform-runtime": "^7.25.9",
+    "@babel/preset-env": "^7.26.0",
+    "@salla.sa/twilight": "^2.14.551",
+    "@salla.sa/twilight-components": "^2.14.551",
+    "@tailwindcss/forms": "^0.5.9",
+    "autoprefixer": "^10.4.20",
+    "babel-loader": "^9.2.1",
+    "copy-webpack-plugin": "^12.0.2",
+    "css-loader": "^7.1.2",
+    "css-minimizer-webpack-plugin": "^7.0.0",
+    "glob": "^10.4.5",
+    "mini-css-extract-plugin": "^2.9.2",
+    "postcss": "^8.4.49",
+    "postcss-loader": "^8.1.1",
+    "sass": "^1.83.0",
+    "sass-loader": "^16.0.4",
+    "tailwindcss": "^3.4.17",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^5.1.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

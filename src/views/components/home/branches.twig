@@ -1,0 +1,38 @@
+{#
+| component.title / subtitle
+| component.branches[].image / name / address / phone / map_url / whatsapp
+#}
+{% set L = language.code %}
+{% set c_title = component.title is iterable ? (component.title[L]|default(component.title|first)) : component.title %}
+{% set c_sub = component.subtitle is iterable ? (component.subtitle[L]|default(component.subtitle|first)) : component.subtitle %}
+<section component-id="{{ componentId }}" data-testid="store-home-branches" class="lp-block lp-block--branches">
+    <div class="container">
+        <div class="lp-sh">
+            <div>
+                {% if c_title %}<h2>{{ c_title }}</h2>{% endif %}
+                {% if c_sub %}<p>{{ c_sub }}</p>{% endif %}
+            </div>
+        </div>
+        <div class="lp-branches">
+            {% for b in component.branches %}
+                {% set bname = b.name is iterable ? (b.name[L]|default(b.name|first)) : b.name %}
+                {% set baddr = b.address is iterable ? (b.address[L]|default(b.address|first)) : b.address %}
+                <article class="lp-branch">
+                    {% if b.image %}<img loading="lazy" src="{{ b.image }}" alt="{{ bname }}">{% endif %}
+                    <div class="lp-branch__bd">
+                        <strong>{{ bname }}</strong>
+                        {% if baddr %}<span class="lp-branch__addr">{{ baddr }}</span>{% endif %}
+                        <div class="lp-branch__acts">
+                            {% if b.map_url %}<a class="lp-btn lp-btn--outline lp-btn--sm" href="{{ b.map_url }}" target="_blank" rel="noopener">{{ trans('blocks.lion.map_location') }}</a>{% endif %}
+                            {% if b.phone %}
+                                <a class="lp-btn lp-btn--gold lp-btn--sm" href="tel:{{ b.phone|replace({' ': ''}) }}">{{ trans('blocks.lion.call_branch') }}</a>
+                            {% elseif b.whatsapp %}
+                                <a class="lp-btn lp-btn--gold lp-btn--sm" href="https://wa.me/{{ b.whatsapp|replace({'+': '', ' ': '', '-': ''}) }}" target="_blank" rel="noopener">{{ trans('blocks.lion.whatsapp') }}</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>

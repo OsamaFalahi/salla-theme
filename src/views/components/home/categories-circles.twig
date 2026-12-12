@@ -1,0 +1,38 @@
+{#
+| component.title / component.subtitle
+| component.categories[] (name, url, image, icon)
+| component.view_all_url  (رابط "كل الأقسام")
+| component.shape  (circle | rounded)
+#}
+{% set L = language.code %}
+{% set c_title = component.title is iterable ? (component.title[L]|default(component.title|first)) : component.title %}
+{% set c_sub = component.subtitle is iterable ? (component.subtitle[L]|default(component.subtitle|first)) : component.subtitle %}
+<section component-id="{{ componentId }}" data-testid="store-home-categories" class="lp-block lp-block--cats" id="categories-{{ position }}">
+    <div class="container">
+        {% if c_title or component.view_all_url %}
+            <div class="lp-sh">
+                <div>
+                    {% if c_title %}<h2>{{ c_title }}</h2>{% endif %}
+                    {% if c_sub %}<p>{{ c_sub }}</p>{% endif %}
+                </div>
+                {% if component.view_all_url %}
+                    <a class="lp-sh__more" href="{{ component.view_all_url }}">{{ trans('blocks.lion.all_categories') }} <i class="sicon-arrow-left"></i></a>
+                {% endif %}
+            </div>
+        {% endif %}
+        <div class="lp-cats-grid lp-cats-grid--{{ component.shape|default('circle') }}">
+            {% for cat in component.categories %}
+                <a href="{{ cat.url }}" class="lp-cat">
+                    <span class="lp-cat__img">
+                        {% if cat.image %}
+                            <img loading="lazy" src="{{ cat.image }}" alt="" width="160" height="160">
+                        {% else %}
+                            <i class="{{ cat.icon|default('sicon-store2') }}"></i>
+                        {% endif %}
+                    </span>
+                    <span class="lp-cat__name">{{ cat.name }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>

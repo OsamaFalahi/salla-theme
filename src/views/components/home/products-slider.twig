@@ -1,0 +1,21 @@
+{#
+عنصر قديم مدعوم من سلة (feature: component-products-slider)
+| products.source / products.source_value / title / sub_title / display_all_url / limit / position
+#}
+<section component-id="{{ componentId }}" data-testid="store-home-products-slider" id="best-offers-{{ position }}-slider" class="lp-block lp-block--slider">
+    <div class="container">
+        {% if products|length %}
+            <salla-products-slider
+                data-testid="store-home-products-slider-widget"
+                source="{{ products.source }}"
+                limit="{{ limit }}"
+                autoplay
+                source-value="{{ products.source_value|json_encode }}"
+                display-all-url="{{ display_all_url }}"
+                block-title="{{ title }}"
+                block-subTitle="{{ sub_title|raw }}"
+                slider-id="slider-with-bg-{{ position }}"
+            ></salla-products-slider>
+        {% endif %}
+    </div>
+</section>

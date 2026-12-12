@@ -1,0 +1,61 @@
+{#
+| article.title / body / url / has_image / image / created_at / author / related[] / tags[] / key / likes_count / comments_count
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    <div class="container lp-blog">
+        <nav class="breadcrumbs lp-breadcrumbs" aria-label="breadcrumb"><salla-breadcrumb></salla-breadcrumb></nav>
+        <div class="lp-article__grid">
+            <div class="main-content lp-article">
+                <h1>{{ article.title }}</h1>
+                <div class="lp-blog__meta lp-article__meta">
+                    <span><i class="sicon-calendar-date"></i> {{ article.created_at|date }}</span>
+                    <a href="{{ article.author.url }}"><i class="sicon-user"></i> {{ article.author.name }}</a>
+                </div>
+                {% if article.has_image %}
+                    <img class="lp-article__cover" src="{{ article.image.url }}" alt="{{ article.image.alt }}" title="{{ article.image.alt }}">
+                {% endif %}
+
+                {% if store.settings.blog.allow_likes_and_comments %}
+                    <div class="lp-post__stats">
+                        <button id="blog-like" data-blog-id="{{ article.key }}" class="lp-like" type="button">
+                            <i class="sicon-thumbs-up"></i> <span>{{ article.likes_count }}</span>
+                        </button>
+                        {% if article.comments_count %}<span><i class="sicon-chat"></i> {{ article.comments_count }}</span>{% endif %}
+                    </div>
+                {% endif %}
+
+                <article class="content-entry lp-article__body">{{ article.body|replace({'&nbsp;': ' '})|raw }}</article>
+
+                {% if article.tags|length %}
+                    <div class="lp-post__tags">
+                        {% for tag in article.tags %}<a href="{{ tag.url }}"><i class="sicon-tag"></i> {{ tag.name }}</a>{% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if store.settings.blog.allow_likes_and_comments %}
+                    <salla-comments data-testid="store-blog-comments" item-id="{{ article.key }}" type="blog"></salla-comments>
+                {% endif %}
+            </div>
+
+            <aside aria-label="Sidebar" class="lp-article__side">
+                {% if related|length %}
+                    <h2>{{ trans('pages.blog_articles.related') }}</h2>
+                    {% hook 'blog:single.items.start' %}
+                    {% for rel in related %}
+                        <a class="lp-rel" href="{{ rel.url }}">
+                            <span class="lp-rel__img">
+                                {% if rel.has_image %}<img loading="lazy" src="{{ rel.image.url }}" alt="{{ rel.image.alt }}">{% else %}<img class="is-placeholder" src="{{ 'images/placeholder.svg' | asset }}" alt="">{% endif %}
+                            </span>
+                            <span class="lp-rel__txt">
+                                <time><i class="sicon-calendar-date"></i> {{ rel.created_at|date }}</time>
+                                <strong>{{ rel.title }}</strong>
+                            </span>
+                        </a>
+                    {% endfor %}
+                    {% hook 'blog:single.items.end' %}
+                {% endif %}
+            </aside>
+        </div>
+    </div>
+{% endblock %}

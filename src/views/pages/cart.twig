@@ -1,0 +1,152 @@
+{#
+| cart.items[] (id,url,quantity,product_image,product_name,product_price,price,total,offer,detailed_offers,is_available,...)
+| cart.options[] / cart.free_shipping_bar (percent, remaining, has_free_shipping) / cart.total ...
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    <div class="container lp-cart">
+        <nav class="breadcrumbs lp-breadcrumbs" aria-label="breadcrumb"><salla-breadcrumb></salla-breadcrumb></nav>
+        <h1 class="lp-cart__title">{{ trans('blocks.header.cart') }}</h1>
+        <salla-conditional-offer data-testid="store-cart-conditional-offer"></salla-conditional-offer>
+
+        <div class="lp-cart__grid">
+            <div class="lp-cart__items main-content">
+                {% hook 'cart:items.start' %}
+
+                {% for item in cart.items %}
+                    <form onchange="salla.form.onChange('cart.updateItem', event)" id="item-{{ item.id }}">
+                        <section data-testid="store-cart-item-{{ item.id }}" class="cart-item lp-cart-item">
+                            <input type="hidden" name="id" value="{{ item.id }}">
+                            <div class="lp-cart-item__row">
+                                <div class="lp-cart-item__prod">
+                                    <a href="{{ item.url }}" class="lp-cart-item__img">
+                                        <img src="{{ item.product_image }}" alt="{{ item.product_name }}" loading="{{ loop.first ? 'eager' : 'lazy' }}">
+                                        <div class="free-ribbon {{ (item.price.getMoney().amount == 0 and item.has_discount) ? '' : 'hidden' }}">{{ trans('pages.loyalty_program.free_product') }}</div>
+                                    </a>
+                                    <div class="lp-cart-item__info">
+                                        <h2><a href="{{ item.url }}">{{ item.product_name }}</a></h2>
+
+                                        <span class="item-regular-price lp-cart-item__old {{ item.offer ? '' : 'hidden' }}">{{ item.product_price|money }}</span>
+                                        <span class="item-original-price lp-cart-item__old {{ item.is_on_sale ? '' : 'hidden' }}" id="original_price">{{ item.original_price|money }}</span>
+                                        <span data-testid="store-cart-item-price" class="item-price lp-cart-item__price {{ item.has_discount ? 'is-discount' : '' }}" id="has_discount">{{ item.price|money }}</span>
+
+                                        <p class="item-weight-row lp-cart-item__weight {{ item.weight_label ? '' : 'hidden' }}">{{ trans('pages.products.weight') }} <span class="item-weight">{{ item.weight_label }}</span></p>
+
+                                        <span class="old-offers lp-cart-item__offer {{ item.detailed_offers ? 'hidden' : '' }}">
+                                            <i class="sicon-discount-calculator offer-icon {{ item.offer ? '' : 'hidden' }}"></i>
+                                            <span class="offer-name {{ item.offer ? '' : 'hidden' }}">{{ item.offer.names }}</span>
+                                        </span>
+                                        <salla-cart-item-offers
+                                            quantity="{{ item.quantity }}"
+                                            item-id="{{ item.id }}"
+                                            product-price="{{ item.product_price }}"
+                                            offers="{{ item.detailed_offers|json_encode }}"></salla-cart-item-offers>
+                                    </div>
+                                </div>
+
+                                <div class="lp-cart-item__qty">
+                                    {% if item.type == 'donating' %}
+                                        <span></span>
+                                    {% elseif item.is_hidden_quantity %}
+                                        <input type="hidden" value="{{ item.quantity }}" name="quantity" aria-label="Quantity"/>
+                                        <span class="w-10 text-center">{{ item.quantity }}</span>
+                                    {% else %}
+                                        <salla-quantity-input cart-item-id="{{ item.id }}" max="{{ item.max_quantity }}" aria-label="Quantity" value="{{ item.quantity }}" name="quantity"></salla-quantity-input>
+                                    {% endif %}
+                                    {% set item_total = item.detailed_offers|length > 0 ? item.total_special_price|money : item.total|money %}
+                                    <p class="lp-cart-item__total">
+                                        <span>{{ trans('pages.cart.total') }}:</span>
+                                        <b data-testid="store-cart-item-total" class="item-total">{{ item.is_available ? item_total : trans('pages.cart.out_of_stock') }}</b>
+                                    </p>
+                                </div>
+                            </div>
+
+                            {% include 'pages.partials.product.options' with {product: item} %}
+
+                            <span class="lp-cart-item__del">
+                                <salla-button data-testid="store-cart-delete-item" type="button" shape="icon" size="small" color="danger" class="btn--delete" aria-label="Remove from the cart"
+                                    onclick="salla.cart.deleteItem('{{ item.id }}').then(() => document.querySelector('#item-{{ item.id }}').remove())">
+                                    <i class="sicon-cancel"></i>
+                                </salla-button>
+                            </span>
+                        </section>
+                    </form>
+                {% else %}
+                    <div data-testid="store-cart-empty" class="no-content-placeholder">
+                        <i class="sicon-shopping-bag icon"></i>
+                        <p>{{ trans('pages.cart.empty_cart') }}</p>
+                        <a data-testid="store-cart-back-home" href="{{ link('/') }}" class="lp-btn lp-btn--green">{{ trans('common.elements.back_home') }}</a>
+                    </div>
+                {% endfor %}
+
+                {% if cart.options|length %}
+                    <div class="cart-options">
+                        {% for product_option in cart.options %}
+                            <form class="relative" onchange="salla.form.onChange('cart.updateItem', event)" id="item-{{ product_option.id }}">
+                                <input type="hidden" name="id" value="{{ product_option.id }}">
+                                <input type="hidden" name="quantity" value="{{ product_option.quantity }}">
+                                {% include 'pages.partials.product.options' with {product: product_option} %}
+                            </form>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <salla-offer data-testid="store-cart-offer"></salla-offer>
+                {% hook 'cart:items.end' %}
+            </div>
+
+            {% hook 'cart:summary.start' %}
+
+            {% if cart.items|length %}
+                <aside class="lp-cart__side">
+                    <div class="lp-box lp-free-ship {{ cart.free_shipping_bar ? '' : 'hidden' }}" id="free-shipping">
+                        <div class="flex gap-3 items-center">
+                            <i class="lp-free-ship__ic sicon-shipping-fast {{ theme.is_rtl ? 'flip-x' : '' }}"></i>
+                            {% set is_free = cart.free_shipping_bar.has_free_shipping %}
+                            <div class="flex-1">
+                                <h4 class="shipping-item">{{ trans('pages.cart.free_shipping') }}</h4>
+                                <p class="shipping-item">
+                                    <span id="free-shipping-msg">{{ (is_free
+                                        ? trans('pages.cart.has_free_shipping')
+                                        : trans('pages.cart.free_shipping_alert', {'amount': cart.free_shipping_bar.remaining|money}))|raw }}</span>
+                                    <span class="emoji {{ is_free ? '' : 'hidden' }}" id="free-shipping-applied">🎉</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="lp-free-ship__bar {{ is_free ? 'hidden' : '' }}" id="free-shipping-bar">
+                            <div class="progress-bg" style="width: {{ cart.free_shipping_bar.percent }}%"></div>
+                        </div>
+                    </div>
+
+                    {% if loyalty %}
+                        <salla-loyalty-panel data-testid="store-cart-loyalty" prize-points='{{ loyalty.prize.points }}' prize-title='{{ loyalty.prize.title }}'></salla-loyalty-panel>
+                    {% endif %}
+
+                    <div id="cart-gifting" class="lp-box {{ gift.enabled ? '' : 'hidden' }}">
+                        <salla-gifting data-testid="store-cart-gifting" id="salla-gifting" widget-title="{{ trans('pages.cart.gift_widget_title') }}" widget-subtitle="{{ gift.text }}" {{ gift.type }}-products vertical></salla-gifting>
+                    </div>
+
+                    {% if store.settings.cart.apply_coupon_enabled %}
+                        <div class="lp-box">
+                            {% hook 'cart:coupon.start' %}
+                            <salla-cart-coupons data-testid="store-cart-coupons"></salla-cart-coupons>
+                            {% hook 'cart:coupon.end' %}
+                        </div>
+                    {% endif %}
+
+                    {% hook 'cart:summary-card.start' %}
+                    <salla-cart-summary-card data-testid="store-cart-summary"></salla-cart-summary-card>
+                    {% hook 'cart:summary-card.end' %}
+                    {% hook 'cart:summary.end' %}
+
+                    <p class="lp-cart__secure"><i class="sicon-award-ribbon"></i> {{ trans('blocks.lion.secure_checkout') }}</p>
+                    <salla-tiered-offer data-testid="store-cart-tiered-offer"></salla-tiered-offer>
+                </aside>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="{{ 'checkout.js' | asset }}"></script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{#
+  قالب صفحات حساب العميل: الملف الشخصي، الطلبات، المفضلة، الإشعارات، المحفظة.
+  استخدمه هكذا: {% extends "layouts.customer" %} ثم {% block inner_content %}
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    <div class="lp-account-hero">
+        <div class="container">
+            <nav class="breadcrumbs lp-breadcrumbs" aria-label="breadcrumb">
+                <salla-breadcrumb></salla-breadcrumb>
+            </nav>
+        </div>
+    </div>
+    <div class="container lp-account">
+        <div class="lp-account__grid">
+            <nav aria-label="Sidebar" class="lp-account__side">
+                {% if is_page('customer.profile') %}
+                    <div class="lp-account__avatar">
+                        <div class="avatar-wrap">
+                            <salla-file-upload data-testid="store-profile-avatar-upload" profile-image value="{{ user.avatar }}">
+                                <span class="avatar-placeholder flex justify-center items-center flex-col">
+                                    <span class="sicon-user"></span>
+                                    <span class="text">{{ trans('common.uploader.choose_suitable_picture') }}</span>
+                                </span>
+                            </salla-file-upload>
+                        </div>
+                    </div>
+                {% endif %}
+                <div class="hidden lg:block">
+                    <salla-user-menu data-testid="store-sidebar-user-menu" inline></salla-user-menu>
+                </div>
+            </nav>
+            <div class="lp-account__main">
+                {% block inner_title %}
+                    <h1 class="lp-account__title">{{ page.title }}</h1>
+                {% endblock %}
+                {% block inner_content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

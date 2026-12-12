@@ -1,0 +1,20 @@
+{#
+| page.title / page.content / page.url / page.slug / page.type
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    {% if page.type == 'customised' %}
+        <div class="s-blocks-wrapper s-information-page !mt-0">{% hook 'information_page.information_page' %}</div>
+    {% else %}
+        <div class="container">
+            <nav class="breadcrumbs lp-breadcrumbs" aria-label="breadcrumb"><salla-breadcrumb></salla-breadcrumb></nav>
+            <div class="lp-page">
+                <article class="lp-page__card">
+                    <h1>{{ page.title }}</h1>
+                    <div class="content-entry">{{ page.content|raw }}</div>
+                    <salla-comments data-testid="store-page-comments" item-id="{{ page.id }}" type="page"></salla-comments>
+                </article>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
