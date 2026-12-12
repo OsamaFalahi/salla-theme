@@ -26,7 +26,7 @@ class App extends AppHelpers {
   }
 
   log(message) {
-    salla.log(`ThemeApp(LionPower)::${message}`);
+    salla.log(`ThemeApp(Aseel)::${message}`);
     return this;
   }
 

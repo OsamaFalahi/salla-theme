@@ -1,7 +1,7 @@
 {
-  "name": "theme-lion-power",
+  "name": "theme-aseel",
   "version": "1.0.0",
-  "description": "ثيم قوة الأسد — ثيم احترافي لمنصة سلة (Twilight) للعطارة والأعشاب والعسل والعناية",
+  "description": "ثيم أصيل — ثيم احترافي متجاوب لمنصة سلة (Twilight) للعطارة والأعشاب والعسل والعناية",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -11,7 +11,7 @@
     "dev": "webpack --mode development",
     "watch": "webpack --mode development --watch"
   },
-  "author": "Lion Power",
+  "author": "Osamah Alfalahi",
   "dependencies": {
     "@babel/runtime": "^7.26.0",
     "fslightbox": "^3.7.5",

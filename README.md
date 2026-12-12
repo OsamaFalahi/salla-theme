@@ -1,4 +1,4 @@
-# ثيم قوة الأسد — Lion Power (Salla Twilight)
+# ثيم أصيل — Aseel (Salla Twilight)
 
 ثيم احترافي لمنصة **سلة** مبني على محرك **Twilight** (Twig + Web Components + JS SDK)، بتصميم مطابق لتصميم `lion-power-store.html` ومطوَّر عنه:
 أخضر عميق + ذهبي دافئ + خلفية كريمية، خطوط عربية (Alexandria للعناوين، IBM Plex Sans Arabic للنصوص)، يدعم **RTL/LTR**، ومتجاوب مع كل الشاشات (جوال ← سطح مكتب).
