@@ -1,79 +1,44 @@
-# ثيم أصيل — Aseel (Salla Twilight)
+# Aseel
 
-ثيم احترافي لمنصة **سلة** مبني على محرك **Twilight** (Twig + Web Components + JS SDK)، بتصميم مطابق لتصميم `lion-power-store.html` ومطوَّر عنه:
-أخضر عميق + ذهبي دافئ + خلفية كريمية، خطوط عربية (Alexandria للعناوين، IBM Plex Sans Arabic للنصوص)، يدعم **RTL/LTR**، ومتجاوب مع كل الشاشات (جوال ← سطح مكتب).
+React storefront theme starter kit for [Salla](https://salla.sa) stores —
+built with TanStack Start and Vite, rendered server-side in workerd via
+`@salla.sa/twilight-theme-engine`.
 
-## التشغيل السريع
+## Quick start
 
-```powershell
-npm install
-npm run watch                 # تطوير: يبني الأنماط والسكربتات ويراقب التغييرات
-npm run production            # بناء نهائي (قبل الرفع)
+You need pnpm 10 and Node.js 22 (22.22.2 or later), 24 (24.15.0 or later) or 26+.
 
-npm i -g @salla/cli           # مرة واحدة
-salla login
-salla theme preview           # معاينة حية على متجرك التجريبي
-salla theme push              # رفع الثيم لحساب الشريك
-salla theme publish           # نشر الثيم (بعد مراجعة سلة)
+Scaffold a new theme with the Salla CLI:
+
+```bash
+npx @salla.sa/cli@beta theme create
 ```
 
-> مجلد `public/` ناتج البناء ويجب أن يكون مبنياً (`npm run production`) قبل الرفع أو الاستيراد من GitHub.
-> قبل الرفع غيّر `repository` و`author_email` و`support_url` في `twilight.json`.
+Or work directly inside a copy of this package:
 
-## هيكل المشروع
-
-```
-twilight.json                 ← اسم الثيم، الميزات، الإعدادات العامة، وعناصر الصفحة الرئيسية
-src/
-  locales/ar.json en.json     ← نصوص الثيم (blocks.lion.*)
-  views/
-    layouts/master.twig       ← الهيكل العام: خطوط، ألوان (CSS variables)، hooks، مودالات سلة
-    layouts/customer.twig     ← غلاف صفحات الحساب
-    components/header|footer  ← الهيدر (شريط علوي + بحث + سلة + أقسام + قائمة جانبية) والفوتر
-    components/home/*.twig    ← عناصر الصفحة الرئيسية (تُرتَّب من لوحة التحكم)
-    pages/                    ← الرئيسية، المنتج، قائمة المنتجات، السلة، الشكر، المدونة، الماركات،
-                                الولاء، آراء العملاء، الصفحات التعريفية، حساب العميل (ملف/طلبات/مفضلة/إشعارات/محفظة)
-  assets/
-    styles/                   ← SCSS: tokens, base, ui, salla (تخصيص مكوّنات سلة), header, footer, home, product, pages
-    js/                       ← app.js (قائمة جانبية، هيدر ثابت، إشعارات، سطر التقسيط)، home.js، product.js، products.js، cart.js
+```bash
+pnpm install
+pnpm dev
 ```
 
-## عناصر الصفحة الرئيسية (قابلة للترتيب والتخصيص من سلة)
+Running `salla theme dev` writes a `.env` with `VITE_STORE_DOMAIN`
+(defaults to the demo store), which points the dev server at your store's data,
+and `VITE_TWILIGHT_URL`, the fallback twilight SDK build used only when the
+store's settings don't pin a release (`theme.twilight.version`).
 
-| العنصر | الوصف |
-|---|---|
-| `home.hero-slider` | سلايدر رئيسي: شرائح بصورة جوال منفصلة، وسم، عنوان، نص، زرّان، تشغيل تلقائي وسحب باللمس |
-| `home.trust-bar` | شريط الثقة (أصلية، توصيل، تقسيط، استلام) |
-| `home.categories-circles` | تسوّق حسب القسم (دوائر أو مربعات مستديرة) |
-| `home.products-tabs` | تبويبات منتجات (الأكثر طلباً / جديد / عروض) |
-| `home.category-section` | بنر قسم + صف منتجات (ركن العسل / العناية …) بثلاثة أشكال |
-| `home.promo-cards` | 1–4 بطاقات عروض |
-| `home.care-feature` | بطاقة صورة + نص + شارات روابط |
-| `home.branches` | الفروع (صورة، عنوان، خريطة، اتصال/واتساب) |
-| `home.custom-reviews` | آراء عملاء مخصصة + شارة إحصائية |
-| `home.cta-banner` | شريط دعوة (واتساب / عروض) |
-| `home.banners-grid` | بنرات مربعة |
-| `home.brands` | شعارات الماركات |
-| `home.video` | فيديو يوتيوب يُحمَّل عند الضغط |
-| legacy | `products-slider`, `fixed-banner`, `store-features`, `testimonials` (عناصر سلة القياسية) |
+## Scripts
 
-## إعدادات الثيم (لوحة تحكم سلة ← تخصيص الثيم)
+| Script                | Description                         |
+| --------------------- | ----------------------------------- |
+| `pnpm dev`            | Start the Vite dev server (workerd) |
+| `pnpm build`          | Production build                    |
+| `pnpm preview`        | Preview the production build        |
+| `pnpm typecheck`      | TypeScript type checking            |
+| `pnpm test`           | Run the test suite (Vitest)         |
+| `pnpm check:manifest` | Validate `twilight.json`            |
 
-* **الهوية**: اللون الثانوي (الذهبي)، اللون الداكن، خلفية الصفحات، خط النصوص/العناوين (9 خطوط عربية)، استدارة الزوايا (ناعمة/مستديرة/حادة).
-  اللون الأساسي للمتجر يأتي من إعداد «ألوان المتجر» في سلة (الافتراضي في التصميم `#294F29`).
-* **الهيدر**: الشريط العلوي + 3 رسائل، تثبيت الهيدر، روابط مهمة، أيقونة واتساب، رابط مميز (مثل «العروض»).
-* **الفوتر**: وضع داكن/فاتح، طرق الدفع، السجل التجاري، زر واتساب عائم، زر العودة للأعلى.
-* **بطاقة المنتج**: سطر التقسيط («أو 4 دفعات بقيمة …») وعدد الدفعات، طريقة عرض الصورة.
-* **صفحة المنتج**: مسار التنقل، شريط شراء ثابت على الجوال، الوسوم، التقسيط، تكبير الصورة، شارات الثقة.
+## Deployment
 
-## ملفات التصميم الأصلي
-
-الصور المضمّنة في ملف HTML الأصلي استُخرجت إلى المجلد `../design-assets/` (مع `INDEX.txt`).
-ارفعها من لوحة تحكم سلة داخل حقول الصور (الهيرو، الفروع، البنرات) — الصور الافتراضية داخل `twilight.json` أمثلة من مكتبة سلة وتُستبدل بصورك.
-
-## ملاحظات تقنية
-
-* مكوّنات سلة (`salla-product-card`, `salla-menu`, `salla-search`, `salla-cart-summary` …) تُنسَّق عبر أصنافها `s-*` في `styles/_salla.scss` و`_header.scss`.
-  إذا غيّرت سلة أسماء الأصناف في إصدار لاحق فعدّل هذه الملفات فقط.
-* لا يوجد اعتماد على jQuery. الاعتمادات: `sweetalert2` (الإشعارات) و`fslightbox` (معرض صور المنتج).
-* الألوان والخطوط والاستدارة تُحقن كـ CSS variables من `master.twig`، لذا تغييرها من لوحة التحكم لا يحتاج بناءً جديداً.
+Salla builds and publishes your theme on its own infrastructure — push to your
+theme repository and the platform takes it from there. No deploy configuration,
+credentials, or server runtime settings ship with this starter kit.

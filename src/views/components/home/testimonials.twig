@@ -1,9 +1,0 @@
-{#
-عنصر قديم مدعوم من سلة (feature: component-testimonials) — آراء حقيقية من المتجر
-| limit / type / sort / hide_customer_info / display_all_url
-#}
-<section component-id="{{ componentId }}" data-testid="store-home-testimonials" class="lp-block lp-block--reviews">
-    <div class="container">
-        <salla-reviews {{ display_all_url ? "display-all-link" : "" }} limit="{{ limit }}" sort="{{ sort }}" {{ hide_customer_info ? 'hide-customer-info' : '' }} type="{{ type }}"></salla-reviews>
-    </div>
-</section>

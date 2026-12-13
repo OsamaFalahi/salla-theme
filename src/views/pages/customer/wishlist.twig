@@ -1,8 +1,0 @@
-{% extends "layouts.customer" %}
-{% block inner_content %}
-    <div id="wishlist">
-        {% hook 'customer:wishlist.items.start' %}
-        <salla-products-list data-testid="store-wishlist-products" source="wishlist"></salla-products-list>
-        {% hook 'customer:wishlist.items.end' %}
-    </div>
-{% endblock %}

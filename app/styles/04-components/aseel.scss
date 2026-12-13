@@ -1,0 +1,403 @@
+/*
+ * Aseel -- warm, natural look.
+ * The brand color is the store's own (`--color-primary`, set from the store
+ * settings); every tint below is derived from it, so any store color works.
+ * Only the accent is a theme setting (`aseel_accent`, default gold).
+ */
+
+:root {
+  --aseel-accent: #e0a84b;
+  --aseel-cream: color-mix(in srgb, var(--color-primary, #294f29) 5%, #fff);
+  --aseel-tint: color-mix(in srgb, var(--color-primary, #294f29) 10%, #fff);
+  --aseel-line: color-mix(in srgb, var(--color-primary, #294f29) 14%, #fff);
+  --aseel-ink: color-mix(in srgb, var(--color-primary, #294f29) 35%, #111);
+  --aseel-radius: 18px;
+}
+
+body {
+  background-color: var(--aseel-cream);
+}
+
+/* ---------------------------------------------------------------- top bar */
+.aseel-topbar {
+  background: color-mix(in srgb, var(--color-primary, #294f29) 88%, #000);
+  color: #fff;
+  font-size: 0.8125rem;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.25rem;
+  }
+
+  &__contacts {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: inherit;
+      opacity: 0.92;
+
+      &:hover {
+        opacity: 1;
+        color: var(--aseel-accent);
+      }
+    }
+  }
+
+  &__message {
+    margin: 0;
+    color: var(--aseel-accent);
+    font-weight: 600;
+  }
+
+  @media (max-width: 639px) {
+    &__email {
+      display: none;
+    }
+    &__inner {
+      justify-content: center;
+    }
+  }
+}
+
+/* ------------------------------------------------------- shared type / btn */
+.aseel-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: var(--aseel-tint);
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.aseel-heading {
+  margin: 0 0 0.75rem;
+  color: var(--aseel-ink);
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.aseel-head {
+  margin-bottom: 1.5rem;
+  text-align: center;
+
+  &__sub {
+    margin: 0;
+    color: var(--main-text-color, #555);
+    opacity: 0.75;
+  }
+}
+
+.aseel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-primary-reverse, #fff);
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--color-primary) 28%, transparent);
+  }
+
+  &--light {
+    background: #fff;
+    color: var(--aseel-ink);
+  }
+}
+
+.aseel-link {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* -------------------------------------------------------------- trust bar */
+.aseel-trust {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--aseel-line);
+    border-radius: var(--aseel-radius);
+    background: #fff;
+  }
+
+  &__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--aseel-tint);
+    color: var(--color-primary);
+    font-size: 1.35rem;
+  }
+
+  &__title {
+    display: block;
+    color: var(--aseel-ink);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  &__text {
+    display: block;
+    font-size: 0.8125rem;
+    opacity: 0.7;
+    line-height: 1.4;
+  }
+}
+
+/* ---------------------------------------------------------- feature split */
+.aseel-split {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.25rem;
+  border: 1px solid var(--aseel-line);
+  border-radius: calc(var(--aseel-radius) + 8px);
+  background: #fff;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 2rem;
+
+    &--reverse > .aseel-split__media {
+      order: 2;
+    }
+  }
+
+  &__media {
+    overflow: hidden;
+    border-radius: var(--aseel-radius);
+    background: var(--aseel-tint);
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+  }
+
+  &__text {
+    margin: 0 0 1rem;
+    line-height: 1.9;
+    opacity: 0.85;
+  }
+
+  &__points {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+    }
+
+    i {
+      color: var(--color-primary);
+      font-size: 1.2rem;
+    }
+  }
+}
+
+/* --------------------------------------------------------------- branches */
+.aseel-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+
+.aseel-branch {
+  overflow: hidden;
+  border: 1px solid var(--aseel-line);
+  border-radius: var(--aseel-radius);
+  background: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--color-primary) 12%, transparent);
+  }
+
+  &__img img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  &__body {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1rem 1.1rem 1.2rem;
+
+    h3 {
+      margin: 0;
+      color: var(--aseel-ink);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    p {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin: 0;
+      font-size: 0.875rem;
+      opacity: 0.85;
+    }
+
+    i {
+      margin-top: 0.15rem;
+      color: var(--color-primary);
+    }
+  }
+}
+
+/* -------------------------------------------------------------------- cta */
+.aseel-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: clamp(240px, 32vw, 380px);
+  padding: 2rem 1.25rem;
+  border-radius: calc(var(--aseel-radius) + 8px);
+  background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 70%, #000));
+  color: #fff;
+  text-align: center;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &--overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.55));
+  }
+
+  &__body {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    max-width: 38rem;
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0;
+      opacity: 0.92;
+      line-height: 1.8;
+    }
+  }
+}
+
+/* ---------------------------------------------------------- floating btns */
+.aseel-floaters {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: calc(5.25rem + var(--safe-bottom, 0px));
+  z-index: 40;
+  display: grid;
+  gap: 0.6rem;
+  justify-items: center;
+
+  @media (min-width: 1024px) {
+    bottom: 1.5rem;
+  }
+
+  &__wa,
+  &__top {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.2);
+    font-size: 1.5rem;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+
+    &:hover {
+      transform: scale(1.08);
+    }
+  }
+
+  &__wa {
+    background: #25d366;
+    color: #fff;
+  }
+
+  &__top {
+    background: var(--color-primary);
+    color: var(--color-primary-reverse, #fff);
+    opacity: 0;
+    pointer-events: none;
+
+    &.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aseel-btn,
+  .aseel-branch,
+  .aseel-floaters__wa,
+  .aseel-floaters__top {
+    transition: none;
+  }
+}

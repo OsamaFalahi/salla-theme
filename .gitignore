@@ -1,4 +1,13 @@
 node_modules/
-.DS_Store
-*.log
+dist/
+.wrangler/
+wrangler.jsonc
 .env
+.env.*
+.DS_Store
+stats.html
+coverage/
+tsconfig.tsbuildinfo
+.tanstack/
+app/routeTree.gen.ts
+twilight.preview.json
