@@ -97,5 +97,7 @@
   "blocks.aseel.open_map": "فتح في الخرائط",
   "blocks.aseel.whatsapp": "تواصل عبر واتساب",
   "blocks.aseel.back_to_top": "العودة للأعلى",
-  "blocks.aseel.call": "اتصل بنا"
+  "blocks.aseel.call": "اتصل بنا",
+  "blocks.aseel.search_placeholder": "ابحث في المتجر…",
+  "blocks.aseel.all_categories": "كل الأقسام"
 }

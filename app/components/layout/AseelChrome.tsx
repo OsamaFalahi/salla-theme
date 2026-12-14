@@ -11,13 +11,15 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 type AseelSettings = {
   aseel_topbar?: boolean;
   aseel_topbar_message?: string;
+  aseel_topbar_message_2?: string;
+  aseel_topbar_message_3?: string;
   aseel_whatsapp_float?: boolean;
   aseel_back_to_top?: boolean;
   aseel_accent?: string;
 };
 
 /** A WhatsApp link from the store's contact (a URL or a bare number). */
-function whatsappHref(value?: string): string | null {
+export function whatsappHref(value?: string): string | null {
   const v = value?.trim();
   if (!v) return null;
   if (/^https?:\/\//i.test(v)) return v;
@@ -25,36 +27,45 @@ function whatsappHref(value?: string): string | null {
   return digits ? `https://wa.me/${digits}` : null;
 }
 
-/** Slim bar above the main header: the store's phone and email, and an optional message. */
+/** Slim bar above the main header: up to three merchant messages; without any, the store's phone and email. */
 export function AseelTopbar() {
   const { store, theme } = useTwilight();
   const { t } = useTranslation();
   const s = (theme?.settings ?? {}) as AseelSettings;
   if (s.aseel_topbar === false) return null;
 
+  const messages = [s.aseel_topbar_message, s.aseel_topbar_message_2, s.aseel_topbar_message_3]
+    .map((m) => m?.trim())
+    .filter((m): m is string => Boolean(m));
   const phone = store?.contacts?.mobile || store?.contacts?.phone;
   const email = store?.contacts?.email;
-  const message = s.aseel_topbar_message?.trim();
-  if (!phone && !email && !message) return null;
+  if (!messages.length && !phone && !email) return null;
 
   return (
     <div className="aseel-topbar">
       <div className="container aseel-topbar__inner">
-        <div className="aseel-topbar__contacts">
-          {phone && (
-            <a href={`tel:${phone.replace(/\s+/g, '')}`} aria-label={t('blocks.aseel.call', 'Call us')}>
-              <i className="sicon-phone" aria-hidden="true" />
-              <span dir="ltr">{phone}</span>
-            </a>
-          )}
-          {email && (
-            <a href={`mailto:${email}`} className="aseel-topbar__email">
-              <i className="sicon-mail" aria-hidden="true" />
-              <span>{email}</span>
-            </a>
-          )}
-        </div>
-        {message && <p className="aseel-topbar__message">{message}</p>}
+        {messages.length > 0 ? (
+          messages.map((m, i) => (
+            <span key={i} className={`aseel-topbar__msg${i > 0 ? ' aseel-topbar__msg--extra' : ''}`}>
+              {m}
+            </span>
+          ))
+        ) : (
+          <div className="aseel-topbar__contacts">
+            {phone && (
+              <a href={`tel:${phone.replace(/\s+/g, '')}`} aria-label={t('blocks.aseel.call', 'Call us')}>
+                <i className="sicon-phone" aria-hidden="true" />
+                <span dir="ltr">{phone}</span>
+              </a>
+            )}
+            {email && (
+              <a href={`mailto:${email}`} className="aseel-topbar__email">
+                <i className="sicon-mail" aria-hidden="true" />
+                <span>{email}</span>
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

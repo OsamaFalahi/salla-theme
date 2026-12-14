@@ -11,7 +11,6 @@ import { ImportantLinksSheet } from './ImportantLinksSheet';
 import { MobileAccountSheet } from './MobileAccountSheet';
 import { MobileBottomBar } from './MobileBottomBar';
 import { AseelFloaters } from './AseelChrome';
-import { MobilePageTitleBar } from './MobilePageTitleBar';
 import { fillComponentTranslations, type ComponentLang } from '../../lib/componentTranslations';
 
 /**
@@ -172,7 +171,6 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
         suppressHydrationWarning
       >
         <Header navOpen={navOpen} onNavOpenChange={setNavOpen} />
-        <MobilePageTitleBar />
         <main id="main-content" className="flex-1">
           {children}
         </main>

@@ -97,5 +97,7 @@
   "blocks.aseel.open_map": "Open in maps",
   "blocks.aseel.whatsapp": "Chat on WhatsApp",
   "blocks.aseel.back_to_top": "Back to top",
-  "blocks.aseel.call": "Call us"
+  "blocks.aseel.call": "Call us",
+  "blocks.aseel.search_placeholder": "Search the store…",
+  "blocks.aseel.all_categories": "All categories"
 }

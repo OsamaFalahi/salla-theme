@@ -501,7 +501,7 @@
     {
       "type": "string",
       "icon": "sicon-format-text-alt",
-      "label": "رسالة الشريط العلوي (اختياري)",
+      "label": "رسالة الشريط العلوي 1 (اختياري)",
       "multilanguage": true,
       "id": "aseel_topbar_message",
       "value": null,
@@ -509,6 +509,40 @@
       "format": "text",
       "description": null,
       "placeholder": "مثال: شحن سريع لجميع المدن",
+      "minLength": 0,
+      "maxLength": 150,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "string",
+      "icon": "sicon-format-text-alt",
+      "label": "رسالة الشريط العلوي 2 (اختياري)",
+      "multilanguage": true,
+      "id": "aseel_topbar_message_2",
+      "value": null,
+      "required": false,
+      "format": "text",
+      "description": null,
+      "placeholder": null,
+      "minLength": 0,
+      "maxLength": 150,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "string",
+      "icon": "sicon-format-text-alt",
+      "label": "رسالة الشريط العلوي 3 (اختياري)",
+      "multilanguage": true,
+      "id": "aseel_topbar_message_3",
+      "value": null,
+      "required": false,
+      "format": "text",
+      "description": null,
+      "placeholder": null,
       "minLength": 0,
       "maxLength": 150,
       "groups": [
